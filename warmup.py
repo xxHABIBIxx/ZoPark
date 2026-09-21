@@ -1,15 +1,5 @@
 #!/usr/bin/env python3
-"""
-Pre-telecharge le graphe routier d'Halifax AVANT l'empaquetage.
 
-Sans cette etape, ZoPark.exe telechargerait le reseau via OSMnx au premier
-lancement : plusieurs minutes, et Internet obligatoire le jour de la
-soutenance. Avec halifax_graph.graphml embarque, le premier lancement est
-immediat et hors ligne.
-
-A lancer depuis la RACINE du projet (build_exe.bat s'en charge).
-Les constantes DOIVENT rester identiques a celles de backend/zopark_api.py.
-"""
 
 from __future__ import annotations
 
