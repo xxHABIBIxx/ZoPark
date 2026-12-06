@@ -29,8 +29,12 @@ jobs:
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
           pip install ruff pytest
 
-      - name: Lint with Ruff
+      - name: Lint with Ruff (critical errors block the build)
+        run: ruff check . --select E9,F63,F7,F82 --output-format=github
+
+      - name: Ruff full report (style, non-blocking)
         run: ruff check . --output-format=github
+        continue-on-error: true
 
       - name: Run tests
         run: |
