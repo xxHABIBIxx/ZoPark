@@ -77,7 +77,8 @@ def open_browser_when_ready() -> None:
     url = f"http://127.0.0.1:{PORT}/"
     for _ in range(180):
         try:
-            urllib.request.urlopen(url, timeout=1)
+            # Fixed local http://127.0.0.1 URL, never user input: B310 does not apply.
+            urllib.request.urlopen(url, timeout=1)  # nosec B310
             break
         except Exception:
             time.sleep(1)
